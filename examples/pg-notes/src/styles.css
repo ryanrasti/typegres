@@ -1,0 +1,60 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fc;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+
+.shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 64px; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+h1 { margin: 2px 0 8px; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.045em; color: #18386d; }
+header p { margin: 0; color: #63708a; }
+.eyebrow { color: #2870d4; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; }
+.user-picker { display: grid; gap: 7px; min-width: 210px; color: #64708a; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+
+input, select { border: 1px solid #ccd6e8; border-radius: 9px; background: #fff; color: #172033; padding: 10px 12px; outline: none; }
+input:focus, select:focus { border-color: #3980df; box-shadow: 0 0 0 3px #3980df20; }
+button { border: 0; border-radius: 9px; background: #246ed2; color: white; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+button:hover { background: #185bb7; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.danger { background: #fff0f1; color: #b52d3c; font-size: .82rem; padding: 8px 11px; }
+
+.panel { background: white; border: 1px solid #dce4f0; border-radius: 16px; box-shadow: 0 12px 35px #223b6810; margin-top: 20px; overflow: hidden; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 24px; border-bottom: 1px solid #e6ebf3; }
+.panel-heading h2 { margin: 0 0 3px; font-size: 1.15rem; }
+.panel-heading p { margin: 0; color: #768198; font-size: .88rem; }
+.search { width: min(320px, 45%); }
+.notes { list-style: none; padding: 8px 24px; margin: 0; }
+.note-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px; padding: 10px 0; border-bottom: 1px solid #edf0f5; }
+.note-row:last-child { border-bottom: 0; }
+.note-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #246ed2; }
+.note-row input[type="text"], .note-row input:not([type]) { border-color: transparent; background: transparent; }
+.note-row .completed { color: #8992a4; text-decoration: line-through; }
+.composer { display: flex; gap: 10px; padding: 16px 24px; background: #f8faff; border-top: 1px solid #e6ebf3; }
+.composer input { flex: 1; }
+.empty { margin: 0; padding: 40px 24px; color: #7b879e; text-align: center; }
+.empty.small { padding: 22px; font-size: .85rem; }
+
+.history-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #e2e8f1; }
+.history-column { background: #f9fbfe; padding: 20px; min-width: 0; max-height: 520px; overflow: auto; }
+.history-column h3 { position: sticky; top: -20px; z-index: 1; margin: -20px -20px 14px; padding: 16px 20px 12px; background: #f9fbfef2; backdrop-filter: blur(8px); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: #55709c; }
+.query { margin-bottom: 12px; border: 1px solid #dce4f0; border-radius: 10px; background: white; overflow: hidden; }
+.query time { display: block; padding: 8px 11px; color: #7b879e; font-size: .72rem; border-bottom: 1px solid #edf0f5; }
+.query pre { margin: 0; padding: 12px; overflow: auto; white-space: pre-wrap; color: #c9dcff; background: #172033; font: .76rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.query code { display: block; padding: 8px 11px; overflow: auto; color: #6d5369; font-size: .72rem; }
+.status, .error { margin: 20vh auto; text-align: center; color: #64708a; }
+.error { color: #b52d3c; }
+
+@media (max-width: 700px) {
+  .shell { width: min(100% - 20px, 1180px); padding-top: 28px; }
+  header { align-items: stretch; flex-direction: column; }
+  .panel-heading { align-items: stretch; flex-direction: column; }
+  .search { width: 100%; }
+  .history-grid { grid-template-columns: 1fr; }
+  .note-row { grid-template-columns: auto 1fr; }
+  .note-row .danger { grid-column: 2; justify-self: end; }
+}
